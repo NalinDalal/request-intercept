@@ -6,45 +6,55 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="header"><h2>🛡️ Request Interceptor</h2></div>
+    <div class="container">
+      <div class="header">
+        <h2><span class="icon">🛡️</span> Request Interceptor</h2>
+      </div>
 
-    <div id="status" class="status inactive">
-      <span id="statusText">Interceptor: Inactive</span>
-      <button id="toggleBtn" class="toggle-btn start">Start</button>
-    </div>
+      <div id="status" class="status inactive card">
+        <span id="statusText">Interceptor: Inactive</span>
+        <button id="toggleBtn" class="toggle-btn start">Start</button>
+      </div>
 
-    <div class="section">
-      <label class="switch">
-        <input type="checkbox" id="staticToggle" />
-        <span class="slider"></span>
-      </label>
-      <span>Enable static ruleset (rules.json)</span>
-    </div>
+      <div class="section card">
+        <label class="switch">
+          <input type="checkbox" id="staticToggle" />
+          <span class="slider"></span>
+        </label>
+        <span class="switch-label"
+          >Enable static ruleset
+          <span class="file-ref">(rules.json)</span></span
+        >
+      </div>
 
-    <div class="section">
-      <h3>Add Endpoint to Drop List</h3>
-      <div class="input-group">
-        <input
-          id="endpointInput"
-          type="text"
-          placeholder="e.g., https://api.example.com/track or doubleclick.net"
-        />
-        <button id="addBtn">Add</button>
+      <div class="section card">
+        <h3><span class="icon">➕</span> Add Endpoint to Drop List</h3>
+        <div class="input-group">
+          <input
+            id="endpointInput"
+            type="text"
+            placeholder="e.g., https://api.example.com/track or doubleclick.net"
+          />
+          <button id="addBtn" class="primary">Add</button>
+        </div>
+      </div>
+
+      <div class="section card">
+        <h3>
+          <span class="icon">📋</span> Drop List (<span id="endpointCount"
+            >0</span
+          >)
+        </h3>
+        <div id="endpointList" class="endpoint-list"></div>
+        <button id="clearBtn" class="clear-btn danger">Clear All</button>
+      </div>
+
+      <div class="section small card">
+        <button id="exportBtn" class="secondary">Export</button>
+        <input id="importFile" type="file" accept="application/json" hidden />
+        <button id="importBtn" class="secondary">Import</button>
       </div>
     </div>
-
-    <div class="section">
-      <h3>Drop List (<span id="endpointCount">0</span>)</h3>
-      <div id="endpointList" class="endpoint-list"></div>
-      <button id="clearBtn" class="clear-btn">Clear All</button>
-    </div>
-
-    <div class="section small">
-      <button id="exportBtn" class="secondary">Export</button>
-      <input id="importFile" type="file" accept="application/json" hidden />
-      <button id="importBtn" class="secondary">Import</button>
-    </div>
-
     <script src="popup.js"></script>
   </body>
 </html>
